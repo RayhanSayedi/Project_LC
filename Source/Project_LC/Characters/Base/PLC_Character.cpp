@@ -1,10 +1,15 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "PLC_Character.h"
+#include "Abilities/GameplayAbility.h"
 #include "AbilitySystemComponent.h"
 #include "Components/ComponentInterfaces.h"
 #include "CoreMinimal.h"
+#include "GameplayAbilitySpec.h"
+#include "GameplayAbilitySpecHandle.h"
 #include "HAL/Platform.h"
+#include "Templates/SubclassOf.h"
+#include "UObject/Object.h"
 
 
 // Sets default values
@@ -65,4 +70,41 @@ void APLC_Character::OnRep_PlayerState()
 UAbilitySystemComponent* APLC_Character::GetAbilitySystemComponent() const
 {
 	return AbilitySystemComponent;
+}
+
+// Gives Abilitys to Given APLC_Character's Ability System Component
+FGameplayAbilitySpecHandle APLC_Character::GiveAbilityToCharacter(
+	APLC_Character* Character,
+	TSubclassOf<UGameplayAbility> AbilityClass)
+{
+	if (!AbilityClass || !IsValid(Character) || !Character->HasAuthority()) {
+		return {};
+	}
+
+	UAbilitySystemComponent* AbilityComponent = Character->GetAbilitySystemComponent();
+	if (!IsValid(AbilityComponent)){
+		return {};
+	}
+
+	return AbilityComponent->GiveAbility(FGameplayAbilitySpec(AbilityClass));
+}
+
+
+bool APLC_Character::CanActivateAbilityFromHandle(UAbilitySystemComponent* ASC, FGameplayAbilitySpecHandle AbilitySpecHandle)
+{
+	if (!ASC || !AbilitySpecHandle.IsValid() || !ASC->AbilityActorInfo.IsValid())
+	{
+		return false;
+	}
+
+	const FGameplayAbilitySpec* Spec = ASC->FindAbilitySpecFromHandle(AbilitySpecHandle);
+	
+	if (!Spec || !Spec->Ability)
+	{
+		return false;
+	}
+
+	return Spec->Ability->CanActivateAbility(
+		AbilitySpecHandle,
+		ASC->AbilityActorInfo.Get());
 }

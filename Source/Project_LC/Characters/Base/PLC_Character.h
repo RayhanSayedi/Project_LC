@@ -6,11 +6,16 @@
 #include "AbilitySystemComponent.h"
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+//#include "GameplayAbilitySpecHandle.h"
 #include "Misc/Guid.h"
+#include "Templates/SubclassOf.h"
 #include "UObject/Class.h"
 #include "UObject/ObjectMacros.h"
 #include "AbilitySystemInterface.h"
 #include "PLC_Character.generated.h"
+
+
+struct FGameplayAbilitySpecHandle;
 
 UCLASS()
 class PROJECT_LC_API APLC_Character : public ACharacter, public IAbilitySystemInterface
@@ -46,6 +51,17 @@ protected:
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
+
+	// Gives Abilitys to Given APLC_Character's Ability System Component
+	UFUNCTION()
+	FGameplayAbilitySpecHandle GiveAbilityToCharacter(
+		APLC_Character* Character,
+		TSubclassOf<UGameplayAbility> AbilityClass);
+
+
+	UFUNCTION(BlueprintCallable)
+	bool CanActivateAbilityFromHandle(UAbilitySystemComponent* ASC, FGameplayAbilitySpecHandle AbilitySpecHandle);
+
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;

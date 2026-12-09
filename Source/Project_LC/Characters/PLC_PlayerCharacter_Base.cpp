@@ -2,16 +2,25 @@
 
 
 #include "PLC_PlayerCharacter_Base.h"
-#include "GameplayAbilitySpec.h"
+#include "GameplayAbilitySpecHandle.h"
+
 
 void APLC_PlayerCharacter_Base::BeginPlay()
 {
     Super::BeginPlay();
 
-    if (DashAbility && AbilitySystemComponent) {
-        FGameplayAbilitySpec DashSpec(DashAbility);
-        AbilitySystemComponent->GiveAbilityAndActivateOnce(DashSpec);
+    FGameplayAbilitySpecHandle DashAbilitySpecHandle = GiveAbilityToCharacter(this, DashAbility);
 
-    }
-    
+
+
+    UE_LOG(LogTemp, Warning,
+        TEXT("Can activate dash: %d"),
+        static_cast<int32>(CanActivateAbilityFromHandle(
+            GetAbilitySystemComponent(),
+            DashAbilitySpecHandle)))
+
+    UE_LOG(LogTemp, Warning, TEXT("Actor Location Before: %s"), *GetActorLocation().ToString())
+    GetAbilitySystemComponent()->TryActivateAbility(DashAbilitySpecHandle);
+    UE_LOG(LogTemp, Warning, TEXT("Actor Location After: %s"), *GetActorLocation().ToString())
+
 }

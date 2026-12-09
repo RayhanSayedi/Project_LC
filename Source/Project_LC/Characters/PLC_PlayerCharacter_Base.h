@@ -4,10 +4,9 @@
 
 
 #include "Abilities/GameplayAbility.h"
+#include "AbilitySystemComponent.h"
 #include "CoreMinimal.h"
 #include "Project_LC/Characters/Base/PLC_Character.h"
-#include "Templates/SubclassOf.h"
-#include "UObject/ObjectMacros.h"
 #include "PLC_PlayerCharacter_Base.generated.h"
 
 
@@ -35,5 +34,6 @@ protected:
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Abilities")
 	TSubclassOf<UGameplayAbility> DashAbility;
+	
 
 };
