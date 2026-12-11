@@ -3,7 +3,6 @@
 #include "PLC_Character.h"
 #include "Abilities/GameplayAbility.h"
 #include "AbilitySystemComponent.h"
-#include "Components/ComponentInterfaces.h"
 #include "CoreMinimal.h"
 #include "GameplayAbilitySpec.h"
 #include "GameplayAbilitySpecHandle.h"
