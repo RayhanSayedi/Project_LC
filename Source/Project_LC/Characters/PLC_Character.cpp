@@ -6,9 +6,9 @@
 #include "CoreMinimal.h"
 #include "GameplayAbilitySpec.h"
 #include "GameplayAbilitySpecHandle.h"
-#include "HAL/Platform.h"
-#include "Templates/SubclassOf.h"
-#include "UObject/Object.h"
+
+
+
 
 
 // Sets default values

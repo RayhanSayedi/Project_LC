@@ -6,7 +6,7 @@
 #include "Abilities/GameplayAbility.h"
 #include "AbilitySystemComponent.h"
 #include "CoreMinimal.h"
-#include "Project_LC/Characters/Core/PLC_Character.h"
+#include "Project_LC/Characters/PLC_Character.h"
 #include "PLC_PlayerCharacter_Base.generated.h"
 
 

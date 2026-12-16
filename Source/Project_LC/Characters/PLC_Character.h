@@ -2,15 +2,9 @@
 
 #pragma once
 
-
-#include "AbilitySystemComponent.h"
 #include "CoreMinimal.h"
+#include "AbilitySystemComponent.h"
 #include "GameFramework/Character.h"
-//#include "GameplayAbilitySpecHandle.h"
-#include "Misc/Guid.h"
-#include "Templates/SubclassOf.h"
-#include "UObject/Class.h"
-#include "UObject/ObjectMacros.h"
 #include "AbilitySystemInterface.h"
 #include "PLC_Character.generated.h"
 
